@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Alejandro Sauceda - DataLab</title>
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --background-color: #f7f9fc;
+      --default-color: #4a5568;
+      --heading-color: #1a2533;
+      --accent-color: #19488C;
+      --surface-color: #ffffff;
+      --contrast-color: #ffffff;
+      --nav-color: #1a2533;
+      --nav-hover-color: #19488C;
+      --nav-mobile-background-color: #ffffff;
+      --nav-dropdown-background-color: #ffffff;
+      --nav-dropdown-color: #4a5568;
+      --nav-dropdown-hover-color: #19488C;
+    }
+    .light-background { --background-color: #edf2f7; --surface-color: #f7f9fc; }
+
+    .profile-photo { border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); width: 100%; max-width: 360px; }
+    .role-badge { display: inline-block; background: rgba(25,72,140,0.1); color: var(--accent-color); border: 1px solid rgba(25,72,140,0.3); border-radius: 50px; padding: 0.3rem 1.1rem; font-size: 0.83rem; font-weight: 600; margin-bottom: 1rem; }
+    .honor-badge { display: inline-block; background: rgba(162,125,54,0.12); color: #8a6520; border: 1px solid rgba(162,125,54,0.4); border-radius: 50px; padding: 0.25rem 0.9rem; font-size: 0.78rem; font-weight: 600; margin: 0.2rem; }
+    .headline { font-size: 1.85rem; font-weight: 700; line-height: 1.3; color: var(--heading-color); margin-bottom: 1rem; }
+    .lead-text { font-size: 0.97rem; line-height: 1.75; opacity: 0.88; margin-bottom: 0.8rem; }
+    .info-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1rem; }
+    .info-item { font-size: 0.875rem; color: var(--default-color); }
+    .info-item i { color: var(--accent-color); margin-right: 0.35rem; }
+    .info-item a { color: var(--default-color); text-decoration: none; }
+    .info-item a:hover { color: var(--accent-color); }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; align-items: center; }
+    .btn-primary-custom { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--accent-color); color: #fff; padding: 0.6rem 1.4rem; border-radius: 50px; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .btn-primary-custom:hover { background: #143d80; color: #fff; }
+    .btn-link-custom { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-color); font-size: 0.88rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(25,72,140,0.35); padding-bottom: 1px; transition: border-color 0.3s; }
+    .btn-link-custom:hover { border-color: var(--accent-color); }
+
+    .spec-card { background: var(--surface-color); border-radius: 12px; padding: 1.4rem; text-align: center; border: 1px solid rgba(25,72,140,0.1); box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: 100%; transition: transform 0.3s, box-shadow 0.3s; }
+    .spec-card:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(25,72,140,0.12); }
+    .spec-card i { font-size: 1.8rem; color: var(--accent-color); margin-bottom: 0.6rem; display: block; }
+    .spec-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .spec-card p { font-size: 0.82rem; opacity: 0.72; margin: 0; }
+
+    .timeline-item { padding: 1.1rem 1.2rem 1.1rem 1.4rem; background: var(--surface-color); border-radius: 10px; border-left: 3px solid var(--accent-color); box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%; }
+    .timeline-item time { font-size: 0.78rem; font-weight: 700; color: var(--accent-color); letter-spacing: 1px; display: block; margin-bottom: 0.3rem; }
+    .timeline-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .timeline-item p { font-size: 0.83rem; opacity: 0.75; margin: 0; }
+
+    .skill-box { background: var(--surface-color); border-radius: 12px; padding: 1.4rem; border: 1px solid rgba(25,72,140,0.1); box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%; }
+    .skill-box h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .skill-box p { font-size: 0.82rem; opacity: 0.72; margin-bottom: 0.5rem; }
+    .skill-box .pct { font-size: 0.8rem; font-weight: 600; color: var(--accent-color); text-align: right; display: block; }
+    .progress { height: 6px; background: #e2e8f0; border-radius: 10px; }
+    .progress-bar { background: var(--accent-color); border-radius: 10px; }
+
+    .logro-card { background: var(--surface-color); border-radius: 12px; padding: 1.4rem 1.6rem; border: 1px solid rgba(25,72,140,0.1); box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 4px solid #A27D36; height: 100%; }
+    .logro-card i { color: #A27D36; font-size: 1.4rem; margin-bottom: 0.6rem; display: block; }
+    .logro-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .logro-card p { font-size: 0.83rem; opacity: 0.75; margin: 0; }
+
+    .section-label { color: #A27D36; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+    .divider-line { width: 46px; height: 3px; background: #A27D36; border-radius: 2px; margin: 0.6rem auto 0; }
+  </style>
+</head>
+
+<body class="about-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" style="text-decoration:none;">
+        <img src="assets/img/datalab-logo.png" alt="DataLab" style="height:36px;">
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="asesor1.html">Alejandro F.</a></li>
+          <li><a href="asesor2.html">Ruth</a></li>
+          <li><a href="asesor3.html" class="active">Alejandro S.</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Sobre Mí -->
+    <section class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Postulante 3</span>
+        <h2>David Alejandro Sauceda Banegas</h2>
+        <p>Economista Summa Cum Laude — UNAH, con tres diplomados en macroeconomía de la PUC Chile y práctica en el Banco Central de Honduras</p>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center justify-content-between gy-5 mb-2">
+
+          <div class="col-lg-7" data-aos="fade-right" data-aos-delay="150">
+            <div class="role-badge">Economista &nbsp;|&nbsp; Análisis Macroeconómico</div>
+            <h2 class="headline">Economista con formación de excelencia, especializado en estadísticas financieras y modelado cuantitativo</h2>
+            <p class="lead-text">
+              Licenciado en Economía Summa Cum Laude por la UNAH, con tres diplomados en análisis económico y macroeconomía por la Pontificia Universidad Católica de Chile. Su trayectoria académica ha sido reconocida con el Galardón al Mérito Estudiantil (2025) y el Premio a la Excelencia Académica del Colegio Hondureño de Economistas (2024).
+            </p>
+            <p class="lead-text">
+              Como practicante en el Departamento de Estabilidad Financiera del Banco Central de Honduras, participó en la elaboración, manejo y actualización de estadísticas financieras y monetarias del sistema financiero nacional.
+            </p>
+            <div class="mb-2">
+              <span class="honor-badge"><i class="bi bi-star-fill me-1"></i>Summa Cum Laude — 95%</span>
+              <span class="honor-badge"><i class="bi bi-award me-1"></i>Mérito Estudiantil UNAH 2025</span>
+              <span class="honor-badge"><i class="bi bi-trophy me-1"></i>Excelencia Académica CHE 2024</span>
+            </div>
+            <div class="info-row">
+              <span class="info-item"><i class="bi bi-envelope"></i><a href="mailto:d.alejandro1612@gmail.com">d.alejandro1612@gmail.com</a></span>
+              <span class="info-item"><i class="bi bi-telephone"></i>+504 9437-0492</span>
+              <span class="info-item"><i class="bi bi-geo-alt"></i>Tegucigalpa, Honduras</span>
+            </div>
+            <div class="cta-group">
+              <a href="www/CV_David-Sauceda.pdf" target="_blank" class="btn-primary-custom">Ver CV <i class="bi bi-file-earmark-person"></i></a>
+              <a href="index.html#contacto" class="btn-link-custom">Contactar <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 text-center text-lg-end" data-aos="zoom-in" data-aos-delay="250">
+            <img src="assets/img/person/alejandro-sauceda.png" alt="Alejandro Sauceda" class="profile-photo">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Áreas de enfoque</span>
+        <h2>Especialidades</h2>
+        <div class="divider-line"></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="spec-card">
+              <i class="bi bi-graph-up-arrow"></i>
+              <h4>Análisis Macroeconómico</h4>
+              <p>Modelado e interpretación de variables macroeconómicas para diagnóstico y proyecciones económicas.</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+            <div class="spec-card">
+              <i class="bi bi-bank"></i>
+              <h4>Estadísticas Financieras</h4>
+              <p>Elaboración y actualización de estadísticas financieras y monetarias del sistema bancario.</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="220">
+            <div class="spec-card">
+              <i class="bi bi-calculator"></i>
+              <h4>Modelos Estadísticos</h4>
+              <p>Construcción de modelos cuantitativos en Excel, R y Stata para análisis e interpretación de datos.</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="280">
+            <div class="spec-card">
+              <i class="bi bi-database-check"></i>
+              <h4>Gestión de Datos</h4>
+              <p>Limpieza, organización e interpretación de bases de datos para el diseño metodológico de investigaciones.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria -->
+    <section class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Mi camino</span>
+        <h2>Trayectoria</h2>
+        <div class="divider-line"></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="timeline-item">
+              <time>UNAH</time>
+              <h4>Lic. Economía — Summa Cum Laude</h4>
+              <p>Universidad Nacional Autónoma de Honduras. Graduado y, reconocido con el Galardón al Mérito Estudiantil 2025.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+            <div class="timeline-item">
+              <time>PUC Chile</time>
+              <h4>3 Diplomados en Macroeconomía</h4>
+              <p>Fundamentos del Análisis Económico, Análisis Económico Avanzado y Macroeconomía Avanzada. Pontificia Universidad Católica de Chile.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="220">
+            <div class="timeline-item">
+              <time>Sep 2024 — Ene 2025</time>
+              <h4>Práctica — BCH</h4>
+              <p>Departamento de Estabilidad Financiera del Banco Central de Honduras. Elaboración y actualización de estadísticas financieras y monetarias.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="280">
+            <div class="timeline-item">
+              <time>Hoy</time>
+              <h4>Postulante — DataLab</h4>
+              <p>Análisis macroeconómico, modelado estadístico y procesamiento de datos financieros para el sector público y privado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Competencias técnicas</span>
+        <h2>Habilidades</h2>
+        <div class="divider-line"></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="skill-box">
+              <h4>Excel (Avanzado)</h4>
+              <p>Modelos cuantitativos, tablas dinámicas, análisis estadístico y visualización de datos.</p>
+              <span class="pct">92%</span>
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+            <div class="skill-box">
+              <h4>R</h4>
+              <p>Análisis estadístico, modelos econométricos y procesamiento de bases de datos económicas.</p>
+              <span class="pct">85%</span>
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="260">
+            <div class="skill-box">
+              <h4>Stata</h4>
+              <p>Series de tiempo, modelos de regresión y análisis econométrico de datos de panel.</p>
+              <span class="pct">83%</span>
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:83%" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="340">
+            <div class="skill-box">
+              <h4>Análisis Cuantitativo</h4>
+              <p>Interpretación de resultados estadísticos, diseño metodológico y apoyo a investigaciones.</p>
+              <span class="pct">90%</span>
+              <div class="progress"><div class="progress-bar" role="progressbar" style="width:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logros -->
+    <section class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Reconocimientos</span>
+        <h2>Logros Destacados</h2>
+        <div class="divider-line"></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="logro-card">
+              <i class="bi bi-trophy"></i>
+              <h4>Galardón al Mérito Estudiantil</h4>
+              <p>UNAH 2025 — máximo reconocimiento académico otorgado a los mejores graduados de la universidad.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="logro-card">
+              <i class="bi bi-award"></i>
+              <h4>Premio Excelencia Académica — CHE</h4>
+              <p>Colegio Hondureño de Economistas 2024 — Premio a la Excelencia Académica del Estudiante de Economía.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="logro-card">
+              <i class="bi bi-bank2"></i>
+              <h4>Práctica en Banco Central</h4>
+              <p>Participación en el Departamento de Estabilidad Financiera del BCH, generando estadísticas financieras y monetarias de referencia nacional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer" style="background:#1a2533;">
+    <div class="container py-4">
+      <div class="text-center mb-3">
+        <div style="display:inline-block; background:#fff; padding:0.45rem 1.4rem; border-radius:8px;">
+          <img src="assets/img/sar-logo.png" alt="Servicio de Administración de Rentas" style="height:42px;">
+        </div>
+      </div>
+      <div class="copyright text-center">
+        <p style="margin:0; color:#94a3b8;">© <strong style="color:#A27D36;">DataLab</strong> — Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>DataLab - Postulantes</title>
+  <meta name="description" content="DataLab - Soluciones de datos e inteligencia analítica">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* ── Tema claro ── */
+    :root {
+      --background-color: #f7f9fc;
+      --default-color: #4a5568;
+      --heading-color: #1a2533;
+      --accent-color: #19488C;
+      --surface-color: #ffffff;
+      --contrast-color: #ffffff;
+      --nav-color: #1a2533;
+      --nav-hover-color: #19488C;
+      --nav-mobile-background-color: #ffffff;
+      --nav-dropdown-background-color: #ffffff;
+      --nav-dropdown-color: #4a5568;
+      --nav-dropdown-hover-color: #19488C;
+    }
+    .light-background {
+      --background-color: #edf2f7;
+      --surface-color: #f7f9fc;
+    }
+    .dark-background {
+      --background-color: #19488C;
+      --default-color: #ffffff;
+      --heading-color: #ffffff;
+      --surface-color: rgba(255,255,255,0.12);
+      --contrast-color: #ffffff;
+    }
+
+    /* ── Componentes ── */
+    .datalab-brand {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+    }
+    .service-card {
+      background: var(--surface-color);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(25,72,140,0.12);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      height: 100%;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 28px rgba(25,72,140,0.15);
+    }
+    .service-card i {
+      font-size: 2.2rem;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .service-card h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.88rem; opacity: 0.8; margin: 0; }
+
+    .team-card {
+      background: var(--surface-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(25,72,140,0.1);
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+    .team-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 36px rgba(25,72,140,0.18);
+    }
+    .team-card img { width: 100%; height: 260px; object-fit: cover; }
+    .team-card-body { padding: 1.5rem; }
+    .team-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .team-card .role { color: var(--accent-color); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.7rem; }
+    .team-card p { font-size: 0.85rem; opacity: 0.75; margin-bottom: 1rem; }
+    .btn-ver-perfil {
+      display: inline-block;
+      background: var(--accent-color);
+      color: #fff;
+      padding: 0.45rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn-ver-perfil:hover { background: #143d80; color: #fff; }
+
+    .stat-box { text-align: center; padding: 2rem 1rem; }
+    .stat-box h2 { font-size: 2.6rem; font-weight: 800; color: #fff; margin-bottom: 0.2rem; }
+    .stat-box p { font-size: 0.9rem; opacity: 0.85; margin: 0; }
+
+    .section-label {
+      color: #A27D36;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .divider-line {
+      width: 48px; height: 3px;
+      background: #A27D36;
+      border-radius: 2px;
+      margin: 0.6rem auto 0;
+    }
+    .personal-quote {
+      border: none;
+      padding: 2.5rem 2rem;
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0" style="text-decoration:none;">
+        <img src="assets/img/datalab-logo.png" alt="DataLab" style="height:36px;">
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="asesor1.html">Alejandro F.</a></li>
+          <li><a href="asesor2.html">Ruth</a></li>
+          <li><a href="asesor3.html">Alejandro S.</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero -->
+    <section id="hero" class="hero section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-5 align-items-center justify-content-center text-center">
+          <div class="col-lg-8">
+            <p class="section-label mb-2">Postulantes especializados en datos</p>
+            <h1 class="datalab-brand mb-3">DataLab</h1>
+            <h2 style="font-size:1.5rem; font-weight:400; color:var(--default-color);" data-aos="fade-up" data-aos-delay="250">
+              Transformamos datos en decisiones estratégicas
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="350" style="font-size:1rem; max-width:580px; margin:1.25rem auto;">
+              Presentamos a tres postulantes especializados en análisis de datos, inteligencia de negocios y estrategia analítica, con formación y experiencia para apoyar la toma de decisiones basada en evidencia.
+            </p>
+            <div class="hero-actions d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="450">
+              <a href="#equipo" class="btn btn-primary">Conoce a los Postulantes</a>
+              <a href="#servicios" class="btn btn-outline">Nuestros Servicios</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <span class="section-label">Candidatos</span>
+        <h2>Postulantes</h2>
+        <p>Perfiles especializados en datos, análisis económico e inteligencia de negocios</p>
+        <div class="divider-line"></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4 justify-content-center">
+
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+            <div class="team-card">
+              <img src="assets/img/person/alejandro-fuentes.png" alt="Alejandro Fuentes Castro">
+              <div class="team-card-body">
+                <h3>Alejandro Fuentes Castro</h3>
+                <p class="role">Economista | Analista de Datos</p>
+                <p>Economista UNAH con experiencia en análisis fiscal, procesamiento de datos y elaboración de informes econométricos.</p>
+                <a href="asesor1.html" class="btn-ver-perfil">Ver Perfil</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="220">
+            <div class="team-card">
+              <img src="assets/img/person/ruth.png" alt="Ruth Moreno Melara">
+              <div class="team-card-body">
+                <h3>Ruth Moreno Melara</h3>
+                <p class="role">Analista de Inteligencia de Negocios</p>
+                <p>Matemática con orientación informática, especializada en Power BI, machine learning y bases de datos relacionales.</p>
+                <a href="asesor2.html" class="btn-ver-perfil">Ver Perfil</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="320">
+            <div class="team-card">
+              <img src="assets/img/person/alejandro-sauceda.png" alt="Alejandro Sauceda">
+              <div class="team-card-body">
+                <h3>David Alejandro Sauceda</h3>
+                <p class="role">Economista | Summa Cum Laude (95%)</p>
+                <p>Graduado con honores de la UNAH, 3 diplomados en macroeconomía PUC Chile y práctica en el BCH — Estabilidad Financiera.</p>
+                <a href="asesor3.html" class="btn-ver-perfil">Ver Perfil</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer" style="background:#1a2533;">
+    <div class="container py-4">
+      <div class="text-center mb-3">
+        <div style="display:inline-block; background:#fff; padding:0.45rem 1.4rem; border-radius:8px;">
+          <img src="assets/img/sar-logo.png" alt="Servicio de Administración de Rentas" style="height:42px;">
+        </div>
+      </div>
+      <div class="copyright text-center">
+        <p style="margin:0; color:#94a3b8;">© <strong style="color:#A27D36;">DataLab</strong> — Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>
